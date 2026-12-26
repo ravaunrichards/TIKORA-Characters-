@@ -1,5 +1,6 @@
 project_id = "tikora-characters"
 
-# Enable local migration replay. Hosted releases remain controlled by the reviewed TIKORA release pipeline.
+# Canonical migration files use TIKORA's clean NNN_Title.sql manifest convention.
+# The materializer enables CLI migrations only in an isolated temporary workdir.
 [db.migrations]
-enabled = true
+enabled = false
