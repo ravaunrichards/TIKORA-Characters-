@@ -34,7 +34,7 @@ Canonical object path:
 {owner_user_uuid}/{character_uuid}/{asset_uuid}/{filename}
 ```
 
-Create the asset metadata row before uploading the object. Storage RLS checks that the first path segment is the authenticated owner, the second segment matches the character ID in the registered asset row, and the row is in the pending upload state. The bucket is private; clients must request a signed URL only after the application has authorized access.
+Create the asset metadata row before uploading the object. Storage RLS checks that the first path segment is the authenticated owner, the second segment matches the character ID in the registered asset row, and the row is in the pending upload state. The bucket is private; clients must request a signed URL only after the application has authorized access. To delete a character that has assets, delete the Storage objects first, then their asset registry rows, then the character record. The database restricts character deletion while asset rows remain so object references are not orphaned.
 
 The migration does not change existing `tikora-media`, `tikora-audio`, `tikora-replays`, profile, or verification buckets or their policies.
 
