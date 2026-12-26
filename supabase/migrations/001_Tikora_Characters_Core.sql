@@ -143,6 +143,7 @@ revoke all on public.tikora_character_categories, public.tikora_characters, publ
 grant select on public.tikora_character_categories to authenticated;
 grant select, insert, update, delete on public.tikora_characters, public.tikora_character_licenses, public.tikora_character_permissions, public.tikora_character_assets, public.tikora_character_collections, public.tikora_character_collection_items to authenticated;
 grant select, insert on public.tikora_character_versions to authenticated;
+grant all on public.tikora_character_categories, public.tikora_characters, public.tikora_character_licenses, public.tikora_character_permissions, public.tikora_character_assets, public.tikora_character_versions, public.tikora_character_collections, public.tikora_character_collection_items to service_role;
 
 create policy "TIKORA character categories are readable by signed-in users" on public.tikora_character_categories
 for select to authenticated using (is_active);
