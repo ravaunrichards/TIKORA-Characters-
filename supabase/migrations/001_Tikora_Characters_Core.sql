@@ -328,7 +328,7 @@ using (
 with check (
   bucket_id = 'tikora-characters'
   and (storage.foldername(name))[1] = (select auth.uid())::text
-  and exists (select 1 from public.tikora_character_assets a where a.storage_path = name and a.owner_id = (select auth.uid()) and (storage.foldername(name))[2] = a.character_id::text)
+  and exists (select 1 from public.tikora_character_assets a where a.storage_path = name and a.owner_id = (select auth.uid()) and (storage.foldername(name))[2] = a.character_id::text and (storage.foldername(name))[3] = a.id::text)
 );
 
 create policy "TIKORA character owners can delete registered character files" on storage.objects
