@@ -82,7 +82,14 @@ create table public.tikora_character_assets (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   foreign key (character_id, owner_id) references public.tikora_characters(id, owner_id) on delete cascade,
-  foreign key (license_id, character_id, owner_id) references public.tikora_character_licenses(id, character_id, owner_id) on delete restrict
+  foreign key (license_id, character_id, owner_id) references public.tikora_character_licenses(id, character_id, owner_id) on delete restrict,
+  check (
+    array_length(string_to_array(storage_path, '/'), 1) = 4
+    and split_part(storage_path, '/', 1) = owner_id::text
+    and split_part(storage_path, '/', 2) = character_id::text
+    and split_part(storage_path, '/', 3) = id::text
+    and split_part(storage_path, '/', 4) <> ''
+  )
 );
 
 create table public.tikora_character_versions (
@@ -286,7 +293,11 @@ for select to authenticated using (
   and exists (
     select 1 from public.tikora_character_assets a
     join public.tikora_characters c on c.id = a.character_id
-    where a.storage_path = name and (
+    where a.storage_path = name
+      and (storage.foldername(name))[1] = a.owner_id::text
+      and (storage.foldername(name))[2] = a.character_id::text
+      and (storage.foldername(name))[3] = a.id::text
+      and (
       a.owner_id = (select auth.uid())
       or (a.access_level = 'public' and a.processing_status = 'ready' and c.status = 'published' and c.visibility = 'public')
       or exists (select 1 from public.tikora_character_permissions p where p.character_id = a.character_id and p.grantee_id = (select auth.uid()))
@@ -303,6 +314,7 @@ for insert to authenticated with check (
     where a.storage_path = name and a.owner_id = (select auth.uid())
       and a.processing_status = 'pending'
       and (storage.foldername(name))[2] = a.character_id::text
+      and (storage.foldername(name))[3] = a.id::text
   )
 );
 
@@ -311,7 +323,7 @@ for update to authenticated
 using (
   bucket_id = 'tikora-characters'
   and (storage.foldername(name))[1] = (select auth.uid())::text
-  and exists (select 1 from public.tikora_character_assets a where a.storage_path = name and a.owner_id = (select auth.uid()) and (storage.foldername(name))[2] = a.character_id::text)
+  and exists (select 1 from public.tikora_character_assets a where a.storage_path = name and a.owner_id = (select auth.uid()) and (storage.foldername(name))[2] = a.character_id::text and (storage.foldername(name))[3] = a.id::text)
 )
 with check (
   bucket_id = 'tikora-characters'
