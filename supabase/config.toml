@@ -1,6 +1,9 @@
-project_id = "tikora-characters"
+project_id = "tikora"
 
-# Canonical migration files use TIKORA's clean NNN_Title.sql manifest convention.
-# The materializer enables CLI migrations only in an isolated temporary workdir.
+# This is the local CLI alias for the existing TIKORA project.
+# It does not create a Supabase project. Use only the canonical Tikora ref:
+# wqakxkumflxptmhwktoz
+# Canonical feature migrations are reviewed and applied through TIKORA's
+# central migration pipeline; direct standalone pushes remain disabled.
 [db.migrations]
 enabled = false
