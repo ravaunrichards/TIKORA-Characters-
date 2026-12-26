@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "check:migrations": "node scripts/check-migrations.mjs",
     "check:characters-schema": "node scripts/check-character-schema.mjs",
-    "migration:new": "node scripts/new-migration.mjs"
+    "migration:new": "node scripts/new-migration.mjs",
+    "migration:materialize": "node scripts/materialize-supabase-migrations.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
