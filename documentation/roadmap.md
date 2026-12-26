@@ -24,9 +24,11 @@ A phase is complete only when deliverables are implemented, tested, reviewed, an
 - [x] Add a safe environment template.
 - [x] Document architecture and integration boundaries.
 - [x] Document gated implementation phases.
-- [ ] Inspect the main TIKORA repository and actual framework/tooling.
-- [ ] Confirm existing Supabase project, migration conventions, and storage policies.
-- [ ] Add CI workflow after the real project stack and test commands are verified.
+- [x] Inspect the main TIKORA repository and verify React, TypeScript, Vite, and Node.js baseline.
+- [x] Inspect Supabase configuration and document migration-history safeguards.
+- [x] Add the initial React/Vite application shell and build/typecheck CI workflow.
+- [ ] Verify the first GitHub Actions run; no passing CI result is claimed yet.
+- [ ] Confirm the exact storage policies and integration contracts before implementing database changes.
 
 ## Operating rules
 
