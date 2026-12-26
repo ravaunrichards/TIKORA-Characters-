@@ -81,7 +81,7 @@ create table public.tikora_character_assets (
   metadata jsonb not null default '{}'::jsonb check (jsonb_typeof(metadata) = 'object'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (character_id, owner_id) references public.tikora_characters(id, owner_id) on delete cascade,
+  foreign key (character_id, owner_id) references public.tikora_characters(id, owner_id) on delete restrict,
   foreign key (license_id, character_id, owner_id) references public.tikora_character_licenses(id, character_id, owner_id) on delete restrict,
   check (
     array_length(string_to_array(storage_path, '/'), 1) = 4
@@ -132,6 +132,7 @@ create index tikora_characters_owner_updated_idx on public.tikora_characters(own
 create index tikora_characters_public_discovery_idx on public.tikora_characters(category_id, created_at desc) where status = 'published' and visibility = 'public';
 create index tikora_characters_type_idx on public.tikora_characters(character_type);
 create index tikora_character_permissions_grantee_idx on public.tikora_character_permissions(grantee_id, character_id);
+create index tikora_character_licenses_character_idx on public.tikora_character_licenses(character_id, created_at desc);
 create index tikora_character_assets_character_idx on public.tikora_character_assets(character_id, created_at desc);
 create index tikora_character_assets_owner_idx on public.tikora_character_assets(owner_id, created_at desc);
 create index tikora_character_versions_character_idx on public.tikora_character_versions(character_id, version_number desc);
