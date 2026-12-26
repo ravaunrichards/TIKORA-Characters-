@@ -13,8 +13,8 @@ const expectedTables = [
   'tikora_character_collection_items',
 ]
 for (const table of expectedTables) {
-  assert.match(sql, new RegExp('create table public\.' + table + '\s*\(', 'i'), 'Missing table: ' + table)
-  assert.match(sql, new RegExp('alter table public\.' + table + ' enable row level security', 'i'), 'RLS is not enabled: ' + table)
+  assert.ok(sql.toLowerCase().includes('create table public.' + table), 'Missing table: ' + table)
+  assert.ok(sql.toLowerCase().includes('alter table public.' + table + ' enable row level security'), 'RLS is not enabled: ' + table)
 }
 assert.match(sql, /revoke all on[\s\S]*?from anon, public/i, 'Anonymous and PUBLIC grants must be revoked.')
 assert.match(sql, /grant all on[\s\S]*?to service_role/i, 'The trusted TIKORA backend role needs explicit table privileges.')
