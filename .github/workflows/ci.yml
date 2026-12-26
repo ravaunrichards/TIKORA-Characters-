@@ -30,6 +30,8 @@ jobs:
         run: npm run check:migrations
       - name: Verify character schema security invariants
         run: npm run check:characters-schema
+      - name: Verify isolated Supabase migration materialization
+        run: npm run migration:materialize -- --out "$RUNNER_TEMP/tikora-characters-supabase"
       - name: Type-check
         run: npm run typecheck
       - name: Build production bundle
