@@ -1,0 +1,5 @@
+project_id = "tikora-characters"
+
+# Enable local migration replay. Hosted releases remain controlled by the reviewed TIKORA release pipeline.
+[db.migrations]
+enabled = true
